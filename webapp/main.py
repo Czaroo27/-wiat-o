@@ -1,9 +1,18 @@
-"""FastAPI application entrypoint with the MQTT background loop."""
+"""FastAPI application entrypoint with the MQTT background loop.
+
+On Windows the selector event loop policy must be installed *before* uvicorn
+creates its loop (see ``webapp/__main__.py``); the setup here is only a guard
+for direct ``asyncio.run`` callers.
+"""
 from __future__ import annotations
 
 import asyncio
 import logging
+import sys
 from contextlib import asynccontextmanager
+
+if sys.platform == "win32":
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
 import aiomqtt
 from fastapi import FastAPI

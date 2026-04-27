@@ -3,6 +3,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import sys
+
+# aiomqtt (via paho) needs add_reader/add_writer, unsupported by Windows'
+# default ProactorEventLoop. Switch to the selector policy before any loop runs.
+if sys.platform == "win32":
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
 import aiomqtt
 

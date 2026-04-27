@@ -70,8 +70,13 @@ python -m controller.main
 ### 4. Aplikacja webowa
 
 ```bash
-uvicorn webapp.main:app --reload
+python -m webapp
 ```
+
+`python -m webapp` jest preferowanym entrypointem — ustawia
+`WindowsSelectorEventLoopPolicy` zanim uvicorn utworzy pętlę zdarzeń, co jest
+wymagane przez aiomqtt/paho na Windows. Na Linux/macOS równoważnie można użyć
+`uvicorn webapp.main:app --reload`.
 
 Dokumentacja interaktywna: http://localhost:8000/docs.
 
